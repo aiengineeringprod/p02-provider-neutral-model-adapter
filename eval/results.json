@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-03T08:58:02+00:00",
+  "workload": {
+    "provider": "fixture",
+    "requests": 64,
+    "concurrency": 4,
+    "scenario": "none",
+    "endpoint": "POST /api/v1/generations",
+    "tenant": "learning-lab"
+  },
+  "environment": {
+    "host": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.11.16",
+    "stack": "Local uvicorn (1 worker) on macOS against PostgreSQL 17.11 (Homebrew, TCP); UI via Vite dev server proxy on 5202. Docker Compose was not reachable."
+  },
+  "latency_ms": {
+    "p50": 13.82,
+    "p95": 28.46,
+    "p99": 32.47,
+    "mean": 16.26,
+    "max": 32.47
+  },
+  "throughput_per_second": 242.22,
+  "outcomes": {
+    "succeeded": 64
+  },
+  "limits": "Client-side timing on one machine. Fixture results are not model benchmarks."
+}
