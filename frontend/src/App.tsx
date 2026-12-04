@@ -7,12 +7,14 @@ import {
 import type { LucideIcon } from "lucide-react";
 import Knowledge, { Architecture } from "./Knowledge";
 import Quiz from "./Quiz";
+import BookLink from "./BookLink";
+import { QrCode } from "lucide-react";
 import { attemptLines, budgetPercent, formatLatency, formatTokens, outcomeSentence, statusLabel } from "./format";
 import type {
   ApiOperation, Invocation, Provider, ProviderInfo, ResponseFormat, Scenario, Session, TaxonomyEntry,
 } from "./types";
 
-const knowledgePages = ["About this Project", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
+const knowledgePages = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
 const workspacePages = ["Model Workbench", "Invocation History"];
 const providerLabel: Record<Provider, string> = {
   fixture: "Fixture (offline)", azure_openai: "Azure OpenAI", openai_compatible: "OpenAI-compatible",
@@ -195,9 +197,9 @@ export default function App() {
       <div className="project-switch"><span className="project-icon">02</span><div>Model Adapter<small>Volume 05 / Project 02</small></div><ChevronRight size={15} /></div>
       <nav aria-label="Main navigation">
         <span className="nav-label">WORKSPACE</span>
-        {workspacePages.map((label, index) => nav(label, [Send, Activity][index]))}
+        {workspacePages.map((label, index) => nav(label, [Send, QrCode, Activity][index]))}
         <span className="nav-label knowledge-label"><BookOpen size={13} /> KNOWLEDGE BASE</span>
-        {knowledgePages.map((label, index) => nav(label, [Info, Code2, Layers, BookOpen, Braces][index], true))}
+        {knowledgePages.map((label, index) => nav(label, [Info, QrCode, Code2, Layers, BookOpen, Braces][index], true))}
       </nav>
       <div className="sidebar-bottom">
         {nav("Check My Understanding", CircleHelp)}
@@ -296,8 +298,9 @@ export default function App() {
           </div>
         </section>}
 
-        {knowledgePages.filter((label) => label !== "API Explorer").includes(page) &&
+        {knowledgePages.filter((label) => label !== "API Explorer" && label !== "From the Book").includes(page) &&
           <Knowledge page={page} module={module} setModule={setModule} source={source} />}
+        {page === "From the Book" && <BookLink />}
         {page === "Check My Understanding" && <Quiz />}
         <footer><span>P02 / Provider-Neutral Model Adapter</span><span>Learning project. Fixture by default. No production certification.</span></footer>
       </main>
