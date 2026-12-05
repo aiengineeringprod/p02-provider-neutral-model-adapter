@@ -8,10 +8,10 @@ token usage and the error taxonomy for each call.
 **Stack:** Python 3.11 / FastAPI / Pydantic v2 / SQLAlchemy async · LangChain `AzureChatOpenAI`
 and `ChatOpenAI` · PostgreSQL 16 · React 19 / TypeScript / Vite · nginx · OpenTelemetry and Prometheus.
 
-**Verification status:** backend and frontend tests, type check, production build, browser flow
-and benchmark were run. **Docker Compose was not run:** the Docker Desktop engine did not respond
-during this session, so the stack ran natively. Live Azure and the OpenAI-compatible endpoint were
-not reached. See [docs/verification.md](docs/verification.md) for the exact list.
+**Verification status:** the original build ran natively while Docker was unavailable.
+Newer isolated fixture Compose/browser evidence is recorded separately in
+[the verification report](docs/verification.md). Live Azure and OpenAI-compatible
+endpoint validation remain independent gates.
 
 ![Model workbench after a successful fixture call](docs/screenshots/workbench.png)
 
@@ -201,7 +201,7 @@ keys in `.env` are for development. Put an identity-aware gateway in front befor
 
 ## Known limitations
 
-- Docker Compose, Bicep and live Azure are not verified in this session (see `docs/verification.md`).
+- The original native build did not verify Compose; see [current verification](docs/verification.md) for fixture container evidence. Bicep and live Azure remain unverified.
 - No cancellation endpoint. The deadline bounds each call, and an interrupted call is recorded as an outcome.
 - Token accounting relies on provider-reported usage. Failed calls without usage are not charged.
   Token counts are not billing guarantees.
@@ -217,12 +217,12 @@ The [Compose CI workflow](.github/workflows/compose-ci.yml) runs on pull request
 pushes to `main`/`master`, and manual dispatch. It builds images, executes backend
 and frontend tests, starts a fresh fixture stack, and checks readiness, OpenAPI
 and Swagger through the UI proxy.
-Browser scenarios are not part of this project's baseline CI gate.
+This project also runs Playwright scenarios; install frontend dependencies and Chromium before running locally.
 
 Run the same checks from this project directory:
 
 ```bash
-python3 .github/scripts/compose_ci.py --project-id p02
+python3 .github/scripts/compose_ci.py --project-id p02 --browser
 ```
 
 CI generates temporary credentials from `.env.example`; it does not read or

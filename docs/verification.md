@@ -1,5 +1,41 @@
 # Verification evidence
 
+## Current fixture Compose/browser release
+
+Run date: 2026-12-05. Namespace: `ci-p02-5e6ad0cc37f8`.
+Source SHA-256: `888921c3cd7af75b87e437025c61df2f70b2291051aad638b26d651a1fe5df16`.
+The fingerprint matched before/after verification.
+
+| Check | Result |
+|---|---|
+| Compose configuration, image builds and readiness | passed |
+| Backend tests | **104 passed, zero skipped** |
+| Frontend tests, type check and production build | **11 passed, zero skipped** |
+| Chromium end-to-end flow | **1 passed, zero skipped** |
+| Public readiness, OpenAPI and Swagger | passed; **9 paths** |
+| Working screenshots | **7 refreshed** |
+| Owned stack and temporary-volume cleanup | passed |
+
+```bash
+python3 .github/scripts/compose_ci.py --project-id p02 --browser
+```
+
+The browser verifies fixture generation, normalized output and usage, injected
+rate-limit retry, capability refusal before an unsupported Azure request,
+history, Code Explained, embedded Swagger and seven questions in each quiz track.
+The 390 px workbench has no horizontal overflow.
+[JSON/log evidence](../../../quality/ci-checks/p02-browser-release/results.json)
+and the [working workbench screenshot](screenshots/workbench.png) are retained;
+all seven README-linked captures now come from this container run.
+
+This is a fixture working-tree run, not hosted Actions, a clean checkout or live
+provider acceptance. No Azure or OpenAI-compatible credentials/calls were used.
+Existing databases/volumes were untouched. Collector trace queries, deployment,
+independent sign-off and live-provider validation remain open. The historical
+benchmark and backend lint were not rerun by this campaign.
+
+## Historical native evidence
+
 Status key: **Verified** (run and passing in this session), **Partially** (some parts run),
 **Not verified** (not run; reason given). Results are from the local session described at the end.
 
@@ -74,7 +110,7 @@ p50 13.82 ms, p95 28.46 ms, p99 32.47 ms, throughput about 242 requests/s. These
 service overhead on one laptop through the Vite proxy. They are not model latency or capacity
 claims. The run used a single process with no load from other tenants.
 
-## Not verified
+## Not verified during the historical native run
 
 - Live Azure OpenAI inference, authentication (API key or managed identity), and the `max_completion_tokens` field on a real deployment.
 - The OpenAI-compatible adapter against any real server.
